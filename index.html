@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猫捉老鼠游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="game-header">
+            <h1>猫捉老鼠</h1>
+            <div id="score-board">
+                <span>分数: <span id="score">0</span></span>
+                <span>生命值: <span id="lives">3</span></span>
+                <span>关卡: <span id="level">1</span></span>
+            </div>
+        </div>
+        <canvas id="game-canvas" width="800" height="600"></canvas>
+        <div id="game-menu" class="menu">
+            <h2>游戏菜单</h2>
+            <button id="start-button">开始游戏</button>
+            <button id="help-button">游戏说明</button>
+        </div>
+        <div id="help-menu" class="menu hidden">
+            <h2>游戏说明</h2>
+            <p>使用方向键控制老鼠移动，躲避猫的追捕。</p>
+            <p>收集奶酪获得分数，收集道具获得特殊能力。</p>
+            <p>被猫捉到会减少生命值，生命值为0游戏结束。</p>
+            <button id="back-button">返回</button>
+        </div>
+        <div id="game-over-menu" class="menu hidden">
+            <h2>游戏结束</h2>
+            <p>最终分数: <span id="final-score">0</span></p>
+            <button id="restart-button">重新开始</button>
+            <button id="menu-button">返回菜单</button>
+        </div>
+        <div id="level-complete-menu" class="menu hidden">
+            <h2>关卡完成</h2>
+            <p>分数: <span id="level-score">0</span></p>
+            <button id="next-level-button">下一关</button>
+            <button id="menu-button-2">返回菜单</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

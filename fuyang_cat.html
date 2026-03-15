@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阜阳小猫 - 养成游戏</title>
+    <link rel="stylesheet" href="fuyang_cat.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 游戏头部 -->
+        <div id="game-header">
+            <h1>🐱 阜阳小猫</h1>
+            <div id="stats">
+                <span>❤️ 心情: <span id="mood">100</span></span>
+                <span>🍖 饥饿: <span id="hunger">100</span></span>
+                <span>⚡ 精力: <span id="energy">100</span></span>
+                <span>💰 金币: <span id="coins">500</span></span>
+                <span>🏆 成就: <span id="achievement-count">0</span></span>
+            </div>
+        </div>
+
+        <!-- 主游戏区域 -->
+        <div id="main-area">
+            <!-- 场景显示 -->
+            <div id="scene-display">
+                <div id="location-name">🏠 家中</div>
+                <div id="cat-container">
+                    <div id="cat">🐱</div>
+                    <div id="cat-message"></div>
+                </div>
+                <div id="scene-background"></div>
+            </div>
+
+            <!-- 操作面板 -->
+            <div id="action-panel">
+                <div id="action-tabs">
+                    <button class="tab-btn active" data-tab="care">照顾</button>
+                    <button class="tab-btn" data-tab="food">美食</button>
+                    <button class="tab-btn" data-tab="play">游玩</button>
+                    <button class="tab-btn" data-tab="shop">商店</button>
+                </div>
+
+                <!-- 照顾标签 -->
+                <div id="care-tab" class="tab-content active">
+                    <h3>照顾小猫</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" data-action="feed">
+                            <span class="icon">🍽️</span>
+                            <span>喂食</span>
+                        </button>
+                        <button class="action-btn" data-action="pet">
+                            <span class="icon">🤗</span>
+                            <span>抚摸</span>
+                        </button>
+                        <button class="action-btn" data-action="sleep">
+                            <span class="icon">😴</span>
+                            <span>睡觉</span>
+                        </button>
+                        <button class="action-btn" data-action="clean">
+                            <span class="icon">🛁</span>
+                            <span>洗澡</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 美食标签 -->
+                <div id="food-tab" class="tab-content">
+                    <h3>阜阳特色美食</h3>
+                    <div class="food-grid">
+                        <div class="food-item" data-food="gelatiao">
+                            <span class="food-icon">🍜</span>
+                            <span class="food-name">格拉条</span>
+                            <span class="food-price">15金币</span>
+                            <span class="food-desc">阜阳特色面食</span>
+                        </div>
+                        <div class="food-item" data-food="zhengtoum">
+                            <span class="food-icon">🥯</span>
+                            <span class="food-name">枕头馍</span>
+                            <span class="food-price">8金币</span>
+                            <span class="food-desc">传统面点</span>
+                        </div>
+                        <div class="food-item" data-food="mahua">
+                            <span class="food-icon">🥨</span>
+                            <span class="food-name">太和麻花</span>
+                            <span class="food-price">5金币</span>
+                            <span class="food-desc">酥脆香甜</span>
+                        </div>
+                        <div class="food-item" data-food="banmian">
+                            <span class="food-icon">🍲</span>
+                            <span class="food-name">阜阳板面</span>
+                            <span class="food-price">12金币</span>
+                            <span class="food-desc">地道风味</span>
+                        </div>
+                        <div class="food-item" data-food="xiangyou">
+                            <span class="food-icon">🥟</span>
+                            <span class="food-name">阜阳香油饼</span>
+                            <span class="food-price">6金币</span>
+                            <span class="food-desc">香酥可口</span>
+                        </div>
+                        <div class="food-item" data-food="doufu">
+                            <span class="food-icon">🧈</span>
+                            <span class="food-name">八里河豆腐</span>
+                            <span class="food-price">10金币</span>
+                            <span class="food-desc">嫩滑鲜美</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 游玩标签 -->
+                <div id="play-tab" class="tab-content">
+                    <h3>阜阳景点游玩</h3>
+                    <div class="location-grid">
+                        <div class="location-item" data-location="home">
+                            <span class="location-icon">🏠</span>
+                            <span class="location-name">家中</span>
+                            <span class="location-desc">温馨的小窝</span>
+                        </div>
+                        <div class="location-item" data-location="wenfeng">
+                            <span class="location-icon">🗼</span>
+                            <span class="location-name">文峰塔</span>
+                            <span class="location-desc">阜阳地标</span>
+                        </div>
+                        <div class="location-item" data-location="xihu">
+                            <span class="location-icon">🏞️</span>
+                            <span class="location-name">颍州西湖</span>
+                            <span class="location-desc">美丽湖景</span>
+                        </div>
+                        <div class="location-item" data-location="balihe">
+                            <span class="location-icon">🌊</span>
+                            <span class="location-name">八里河</span>
+                            <span class="location-desc">自然风光</span>
+                        </div>
+                        <div class="location-item" data-location="laojie">
+                            <span class="location-icon">🏮</span>
+                            <span class="location-name">阜阳老街</span>
+                            <span class="location-desc">古色古香</span>
+                        </div>
+                        <div class="location-item" data-location="echeng">
+                            <span class="location-icon">🏛️</span>
+                            <span class="location-name">管仲老街</span>
+                            <span class="location-desc">历史文化</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商店标签 -->
+                <div id="shop-tab" class="tab-content">
+                    <h3>宠物商店</h3>
+                    <div class="shop-grid">
+                        <div class="shop-item" data-item="toy">
+                            <span class="shop-icon">🧶</span>
+                            <span class="shop-name">毛线球</span>
+                            <span class="shop-price">20金币</span>
+                        </div>
+                        <div class="shop-item" data-item="collar">
+                            <span class="shop-icon">🎀</span>
+                            <span class="shop-name">蝴蝶结项圈</span>
+                            <span class="shop-price">30金币</span>
+                        </div>
+                        <div class="shop-item" data-item="bed">
+                            <span class="shop-icon">🛏️</span>
+                            <span class="shop-name">舒适猫窝</span>
+                            <span class="shop-price">50金币</span>
+                        </div>
+                        <div class="shop-item" data-item="treats">
+                            <span class="shop-icon">🐟</span>
+                            <span class="shop-name">小鱼干</span>
+                            <span class="shop-price">10金币</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 消息日志 -->
+        <div id="message-log">
+            <div class="message">欢迎来到阜阳！开始照顾你的小猫吧！</div>
+        </div>
+
+        <!-- 游戏菜单 -->
+        <div id="game-menu" class="menu-overlay">
+            <div class="menu-content">
+                <h2>🐱 阜阳小猫</h2>
+                <p>欢迎来到阜阳！在这里照顾你的小猫，探索阜阳的美景和美食！</p>
+                <button id="start-game-btn">开始游戏</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="fuyang_cat.js"></script>
+</body>
+</html>
